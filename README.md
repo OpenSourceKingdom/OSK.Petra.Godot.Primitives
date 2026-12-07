@@ -6,6 +6,7 @@ Examples of primitive types in this library include:
 * Guid Identifiers
 * Timespans
 * Nullable data (int, float, boolean, timespan, etc.)
+* MinMax values for numeric types
 
 ## Petra Framework
 
