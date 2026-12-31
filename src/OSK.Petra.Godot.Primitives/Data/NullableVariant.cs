@@ -14,7 +14,8 @@ public abstract partial class NullableVariant<[MustBeVariant] T>: NullableResour
 
     private Variant _value
     {
-        get => HasValue ? Variant.From(Value) : default;
+        // Reads the stored value directly, since HasValue is false while disabled and the editor would then save an empty value
+        get => _underlyingValue is not null ? Variant.From(_underlyingValue.Value) : default;
         set => SetValue(value.As<T>());
     }
 
