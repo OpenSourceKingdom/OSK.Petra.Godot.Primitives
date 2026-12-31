@@ -12,16 +12,19 @@ public partial class TimeSpanResource : Resource
 {
     #region Variables
 
-    [Export(PropertyHint.Range, "-23,23")]
+    [Export]
+    private int _days;
+
+    [Export]
     private int _hours;
 
-    [Export(PropertyHint.Range, "-59,59")]
+    [Export]
     private int _minutes;
 
-    [Export(PropertyHint.Range, "-59,59")]
+    [Export]
     private int _seconds;
 
-    [Export(PropertyHint.Range, "-999,999")]
+    [Export]
     private int _milliseconds;
 
     #endregion
@@ -42,6 +45,7 @@ public partial class TimeSpanResource : Resource
     /// <param name="timeSpan"></param>
     public TimeSpanResource(TimeSpan timeSpan)
     {
+        _days = timeSpan.Days;
         _hours = timeSpan.Hours;
         _minutes = timeSpan.Minutes;
         _seconds = timeSpan.Seconds;
@@ -57,7 +61,7 @@ public partial class TimeSpanResource : Resource
     /// </summary>
     /// <returns></returns>
     public TimeSpan Value
-        => new TimeSpan(days: 0, hours: _hours, minutes: _minutes, seconds: _seconds, milliseconds: _milliseconds);
+        => new TimeSpan(days: _days, hours: _hours, minutes: _minutes, seconds: _seconds, milliseconds: _milliseconds);
 
     /// <summary>
     /// Create a TimeSpan directly from a TimeSpanResource
