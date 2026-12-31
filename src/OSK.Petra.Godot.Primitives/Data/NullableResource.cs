@@ -16,7 +16,8 @@ public abstract partial class NullableResource<T> : Resource
     [Export]
     private bool _enabled;
 
-    private T? _underlyingValue;
+    // Kept while the resource is disabled, so that toggling the checkbox does not lose the configured value
+    private protected T? _underlyingValue;
 
     private bool _initialized;
 
@@ -38,6 +39,7 @@ public abstract partial class NullableResource<T> : Resource
     protected NullableResource(T? value)
     {
         SetValue(value);
+        _enabled = value is not null;
     }
 
     #endregion
@@ -50,26 +52,26 @@ public abstract partial class NullableResource<T> : Resource
     /// <remarks>
     /// 💡Notes:
     /// <list type="bullet">
-    /// <item>This call will throw if the value has not been set, if wanting safe access to this value, please use <see cref="GetValueOrDefault(T)"/></item>
+    /// <item>This call will throw if the resource is disabled or the value has not been set, if wanting safe access to this value, please use <see cref="GetValueOrDefault(T)"/></item>
     /// </list>
     /// </remarks>
     public T Value
     {
-        get => HasValue ? _underlyingValue.Value : throw new InvalidOperationException("Unable to get a value for a nullable that has not been set.");
+        get => HasValue ? _underlyingValue.Value : throw new InvalidOperationException("Unable to get a value for a nullable that is disabled or has not been set.");
     }
 
     /// <summary>
-    /// Describes whether the value has been set in the editor
+    /// Describes whether the resource is enabled and its value has been set in the editor
     /// </summary>
     [MemberNotNullWhen(true, nameof(_underlyingValue))]
-    public bool HasValue => _underlyingValue is not null;
+    public bool HasValue => _enabled && _underlyingValue is not null;
 
     /// <summary>
-    /// Gets the value of the resource, returning the fallback value if it was not set
+    /// Gets the value of the resource, returning the fallback value if the resource is disabled or the value was not set
     /// </summary>
     /// <param name="fallback"></param>
     /// <returns></returns>
-    public T GetValueOrDefault(T fallback = default) => _enabled ? Value : fallback;
+    public T GetValueOrDefault(T fallback = default) => HasValue ? Value : fallback;
 
     /// <summary>
     /// Converts the resource to the equivalent nullable type
